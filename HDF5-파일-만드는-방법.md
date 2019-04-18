@@ -89,3 +89,50 @@ file.h5$close_all()
 
 ## 만들어진 h5 파일 열어서 입력된 데이터 확인하기 
 
+1. 작성한 h5 파일 읽기
+
+입력된 데이터의 확인을 위해서 작성한 h5 파일을 읽어와 줍니다. h5 파일을 읽을 때 역시 작성할 때와 똑같은 함수인 `H5File$new()` 함수를 사용합니다. 단지 `mode`인자를 "r+" 로 바꾼다 점외에는 새로 파일을 쓸때와 차이가 없습니다. 파일을 읽어온 후 `names()` 함수로 삼성전자와 LG전자 두 개의
+그룹이 있는지 확인해 줍니다.
+
+```
+file.h5 <- H5File$new("Sample.h5", mode="r+")
+
+names(file.h5)
+```
+
+2. 그룹 안에 입력된 데이터 확인하기
+
+먼저 삼성전자 그룹의 시가와 종가를 비롯한 데이터에 접근해보겠습니다. hdf5 형식은 마치 폴더와 파일과 같은 구조로 자료를 저장하기 때문에 그룹 안의 데이터에 접근하려면 "_005930/data" 와 같이 "그룹이름/계층이름"의 방식으로 접근해야 합니다. "data" 계층에 있는 데이터를 가져왔으면 해당 데이터가 무엇에 대한 것인지를 나타내는 열정보 또한 가져와야 합니다. 열 정보를 입력했을 때와 마찬가지 방식으로 `h5attr()` 함수를 사용해 열이름을 가져옵니다.
+이렇게 h5 파일에서 다시 만들어진 삼성전자의 주식데이터를 확인해 봅시다.   
+```
+samsung_data <- file.h5[["_005930/data"]][,]
+
+colnames(samsung_data) <- h5attr(file.h5[["_005930/data"]],"colnames")
+
+head(samsung_data)
+
+```
+
+3. 날짜 데이터 읽어와 학인하기 
+
+시가와 종가 등의 데이터를 불러온 방식과 마찬가지로 날짜 열도 읽어와 삼성전자 주식데이터를 새롭게 만들어줍니다. 새롭게 만들어진 삼성전자 주식데이터를 `head()` 함수로 확인해보실 수 있습니다.
+```
+samsung_index <- file.h5[["_005930/index"]][,]
+
+stock_samsung <- data.frame(Date=as.Date(samsung_index),samsung_data)
+
+head(stock_samsung)
+```
+
+## 새롭게 만든 주식데이터를 이용해 캔들차트(candlestick chart) 그려보기
+
+주식 데이터는 다양하게 활용할 수 있지만, 간단하게 h5 파일에서 만든 데이터를 가지고 캔들차트를 그려보는 것을 소개하겠습니다. 주식자료로 캔들 차트를 그리기 위해서는 "plotly" 나 "tidyquant"와 같은 패키지가 필요합니다. 여기서는 "plotly" 패키지를 이용할 것입니다. 캔들 차트를 그리는 방법은 아래 코드를 통해 확인할 수 있습니다.
+
+```
+install.packages("plotly")
+library(plotly)
+
+plot_ly(tail(stock_samsung,30),x=~Date,type="candlestick",
+        open = ~Open, close = ~Adj.Close,
+        high = ~High, low = ~Low) %>% layout(title = "Samsung month candle chart",xaxis=list(title = "Date"),yaxis=list(title = "Adj.Close"))
+``` 
