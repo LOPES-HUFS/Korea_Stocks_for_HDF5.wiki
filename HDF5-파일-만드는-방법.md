@@ -124,6 +124,8 @@ stock_samsung <- data.frame(Date=as.Date(samsung_index),samsung_data)
 head(stock_samsung)
 ```
 
+LG전자의 경우도 같은 방식으로 그룹의 이름만 바꾸어 데이터가 잘 입력된 것인지 확인하실 수 있습니다. 
+
 ## 새롭게 만든 주식데이터를 이용해 캔들차트(candlestick chart) 그려보기
 
 주식 데이터는 다양하게 활용할 수 있지만, 간단하게 h5 파일에서 만든 데이터를 가지고 캔들차트를 그려보는 것을 소개하겠습니다. 주식자료로 캔들 차트를 그리기 위해서는 "plotly" 나 "tidyquant"와 같은 패키지가 필요합니다. 여기서는 "plotly" 패키지를 이용할 것입니다. 캔들 차트를 그리는 방법은 아래 코드를 통해 확인할 수 있습니다.
