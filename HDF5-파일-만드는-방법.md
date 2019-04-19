@@ -21,7 +21,6 @@ library(hdf5r)
 stock_005930 <- read.csv(file =  "https://raw.githubusercontent.com/LOPES-HUFS/Korea_Stocks_for_HDF5/master/stocks/005930.csv", header = TRUE, stringsAsFactors=FALSE)
 
 head(stock_005930)
-
 ```
 
 2. 데이터를 저장할 h5 파일 만들고 그 안에 삼성전자 그룹 만들기  
@@ -30,11 +29,8 @@ head(stock_005930)
 
 ```
 file.h5 <- H5File$new("sample.h5", mode="w")
-
 dir()
-
 stock.grp <- file.h5$create_group(name= "_005930")
-
 ```
 
 3. 만들어진 그룹 안에 데이터 넣기 
@@ -43,9 +39,7 @@ stock.grp <- file.h5$create_group(name= "_005930")
 
 ```
 stock.grp[['data']] <- as.matrix(stock_005930[,2:7])
-
 stock.grp[['index']] <- as.matrix(stock_005930[,1])
-
 ``` 
 
 4. 그룹 안에 계층으로 입력된 데이터의 정보 붙이기 
@@ -110,7 +104,6 @@ samsung_data <- file.h5[["_005930/data"]][,]
 colnames(samsung_data) <- h5attr(file.h5[["_005930/data"]],"colnames")
 
 head(samsung_data)
-
 ```
 
 3. 날짜 데이터 읽어와 학인하기 
