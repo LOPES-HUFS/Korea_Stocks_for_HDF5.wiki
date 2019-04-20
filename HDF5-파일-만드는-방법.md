@@ -44,7 +44,7 @@ stock.grp[['index']] <- as.matrix(stock_005930[,1])
 
 ### 4. 그룹 안에 계층으로 입력된 데이터의 정보 붙이기 
 
-일반적으로 데이터를 사용하기 위해서는 그 데이터가 무엇에 대한 것인지를 알아야 합니다. h5 파일도 마찬가지로 그 안의 데이터를 사용하려면 그룹 이름과 그룹 안의 데이터가 무엇인지에 대한 정보가 필요합니다. 그러므로 각 계층에 입력된 데이터가 무엇에 대한 것인지를 확인해줄 정보 마치 Dataframe의 열이름과 같은 정보를 입력해주어야 합니다. 아래와 같은 코드를 통해 각 계층에 입력된 데이터의 열이름을 입력할 수 있습니다. 아래의 코드 중 "colnames" 대신 "rownames"를 입력할 경우 행 이름에 대한 정보도 입력할 수 있습니다. 
+일반적으로 데이터를 사용하기 위해서는 그 데이터가 무엇에 대한 것인지를 알아야 합니다. h5 파일도 마찬가지로 그 안의 데이터를 사용하려면 그룹 이름과 그룹 안의 데이터가 무엇인지에 대한 정보가 필요합니다. 그러므로 Dataframe 형식에서 열이름으로 데이터의 정보를 표시하듯, 각 계층에 입력된 데이터에 대한 정보를 입력해주어야 합니다. 아래와 같은 코드를 통해 각 계층에 입력된 데이터의 열이름을 입력할 수 있습니다. 아래의 코드 중 "colnames" 대신 "rownames"를 입력할 경우 행 이름에 대한 정보도 입력할 수 있습니다. 
 
 ```
 h5attr(stock.grp[["data"]], "colnames") <- colnames(stock_005930)[2:7]
@@ -59,7 +59,7 @@ h5attr(stock.grp[["index"]], "colnames") <- colnames(stock_005930)[1]
 
 ```
 create_h5_file <- function(stocknumber){
-    file_path <- paste("https://raw.githubusercontent.com/LOPES-HUFS/Korea_Stocks_for_HDF5/master/stocks/",stocknumber,".csv")
+    file_path <- paste("https://raw.githubusercontent.com/LOPES-HUFS/Korea_Stocks_for_HDF5/master/stocks/",stocknumber,".csv",sep="")
     stock_temp <- read.csv(file = file_path, header = TRUE, stringsAsFactors=FALSE)
     data_name <- paste("_",stocknumber,sep = "")
     stock.grp <- file.h5$create_group(data_name)
