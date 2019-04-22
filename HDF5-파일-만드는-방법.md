@@ -133,3 +133,5 @@ plot_ly(tail(stock_samsung,30),x=~Date,type="candlestick",
         open = ~Open, close = ~Adj.Close,
         high = ~High, low = ~Low) %>% layout(title = "Samsung month candle chart",xaxis=list(title = "Date"),yaxis=list(title = "Adj.Close"))
 ``` 
+
+![Rplot](https://user-images.githubusercontent.com/19144813/56485009-3c2be280-650d-11e9-9d09-9c63efe0f6df.png)
